@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>คู่มือเปิดระบบแอดมิน | วัดหนองไผ่ล้อม</title>
+  <meta name="description" content="คู่มือเปิดระบบแอดมิน Decap CMS บน Netlify สำหรับเว็บไซต์วัด" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="กลับหน้าแรก">
+      <span class="brand-mark">นผล.</span>
+      <span><strong>วัดหนองไผ่ล้อม</strong><small>ปากช่อง นครราชสีมา</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="เมนูหลัก">
+      <a href="index.html">หน้าแรก</a>
+      <a href="events.html">กิจกรรม</a>
+      <a href="dharma.html">คลังธรรมะ</a>
+      <a href="donation.html">ร่วมบุญ</a>
+      <a href="booking.html">จองบริการ</a>
+      <a href="contact.html">ติดต่อ</a>
+      <a href="admin/" class="admin-link">เข้าสู่ระบบแอดมิน</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Netlify + Decap CMS</p>
+        <h1>คู่มือเปิดระบบแอดมิน</h1>
+        <p>ทำตามขั้นตอนนี้ครั้งเดียว เพื่อให้ผู้ดูแลเว็บสามารถเข้า <strong>/admin</strong> แล้วแก้ข่าว กิจกรรม ธรรมะ และโครงการบอกบุญได้จากหน้าเว็บ</p>
+        <div class="hero-actions guide-actions">
+          <a class="btn btn-gold" href="admin/">ไปหน้าแอดมิน</a>
+          <a class="btn btn-outline" href="index.html">กลับหน้าแรก</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section guide-layout">
+      <article class="form-card">
+        <h2>ขั้นตอนที่ 1: อัปโหลดเว็บขึ้น Netlify</h2>
+        <ol class="step-list">
+          <li>แตกไฟล์ ZIP ชุดนี้ในเครื่อง</li>
+          <li>เข้า Netlify แล้วเลือก <strong>Add new site</strong></li>
+          <li>เลือก <strong>Deploy manually</strong></li>
+          <li>ลากโฟลเดอร์เว็บไซต์ทั้งโฟลเดอร์ไปวาง</li>
+          <li>รอให้ Deploy เสร็จ แล้วเปิดลิงก์เว็บที่ Netlify สร้างให้</li>
+        </ol>
+      </article>
+
+      <article class="form-card">
+        <h2>ขั้นตอนที่ 2: เชื่อมเว็บกับ Git Repository</h2>
+        <p>ระบบแอดมินแบบ Decap CMS ต้องบันทึกข้อมูลกลับไปยังไฟล์ใน Git จึงควรเชื่อม Netlify กับ GitHub ก่อนใช้งานจริง</p>
+        <ol class="step-list">
+          <li>สร้าง Repository ใหม่ใน GitHub</li>
+          <li>อัปโหลดไฟล์เว็บชุดนี้เข้า Repository</li>
+          <li>ใน Netlify เลือก <strong>Add new site → Import an existing project</strong></li>
+          <li>เลือก Repository ที่สร้างไว้</li>
+          <li>ตั้งค่า Publish directory เป็น <strong>.</strong> แล้วกด Deploy</li>
+        </ol>
+      </article>
+
+      <article class="form-card">
+        <h2>ขั้นตอนที่ 3: เปิด Netlify Identity</h2>
+        <ol class="step-list">
+          <li>เข้า Dashboard ของเว็บใน Netlify</li>
+          <li>ไปที่ <strong>Site configuration</strong></li>
+          <li>เลือกเมนู <strong>Identity</strong></li>
+          <li>กด <strong>Enable Identity</strong></li>
+          <li>ตั้งค่า Registration เป็น <strong>Invite only</strong> เพื่อความปลอดภัย</li>
+        </ol>
+      </article>
+
+      <article class="form-card">
+        <h2>ขั้นตอนที่ 4: เปิด Git Gateway</h2>
+        <ol class="step-list">
+          <li>ในหน้า Identity ไปที่ <strong>Services</strong></li>
+          <li>กด <strong>Enable Git Gateway</strong></li>
+          <li>ยืนยันการเชื่อมต่อกับ GitHub</li>
+          <li>รอระบบเปิดใช้งานให้เรียบร้อย</li>
+        </ol>
+      </article>
+
+      <article class="form-card">
+        <h2>ขั้นตอนที่ 5: เชิญผู้ดูแลเว็บ</h2>
+        <ol class="step-list">
+          <li>ไปที่ <strong>Identity → Invite users</strong></li>
+          <li>กรอกอีเมลผู้ดูแล เช่น พระผู้ดูแลข่าว หรือไวยาวัจกร</li>
+          <li>เปิดอีเมลเชิญ แล้วตั้งรหัสผ่าน</li>
+          <li>เข้าใช้งานที่ <strong>https://ชื่อเว็บ.netlify.app/admin</strong></li>
+        </ol>
+      </article>
+
+      <article class="form-card warning-card">
+        <h2>แก้ข้อมูลอะไรได้บ้าง</h2>
+        <div class="admin-feature-grid">
+          <div><strong>ข่าวสาร</strong><small>แก้ไฟล์ data/news.json</small></div>
+          <div><strong>กิจกรรมวัด</strong><small>แก้ไฟล์ data/events.json</small></div>
+          <div><strong>คลังธรรมะ</strong><small>แก้ไฟล์ data/dharma.json</small></div>
+          <div><strong>โครงการบอกบุญ</strong><small>แก้ไฟล์ data/donations.json</small></div>
+        </div>
+        <p class="note">ถ้ายังไม่ได้เปิด Identity/Git Gateway หน้า /admin จะเปิดได้ แต่จะยังล็อกอินเพื่อแก้ข้อมูลไม่ได้</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>วัดหนองไผ่ล้อม ปากช่อง</h3>
+        <p>คู่มือเปิดระบบแอดมินสำหรับเว็บ Static บน Netlify</p>
+      </div>
+      <div>
+        <h4>เมนูสำคัญ</h4>
+        <a href="admin/">เข้าสู่ระบบแอดมิน</a>
+        <a href="admin-guide.html">คู่มือเปิดแอดมิน</a>
+      </div>
+      <div>
+        <h4>คำแนะนำ</h4>
+        <p>เปิด Invite only เพื่อป้องกันคนนอกสมัครเข้ามาเอง</p>
+      </div>
+    </div>
+  </footer>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

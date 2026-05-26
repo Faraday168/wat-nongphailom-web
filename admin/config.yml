@@ -1,0 +1,146 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+locale: "th"
+
+collections:
+  - name: "site_settings"
+    label: "ตั้งค่าและปรับแต่งหน้าเว็บ"
+    files:
+      - file: "data/site.json"
+        label: "ตั้งค่าเว็บไซต์ / หน้าแรก / หัวหน้าทุกหน้า"
+        name: "site"
+        fields:
+          - label: "ตั้งค่าหลักของเว็บ"
+            name: "settings"
+            widget: "object"
+            fields:
+              - {label: "ชื่อวัด / ชื่อเว็บ", name: "siteName", widget: "string"}
+              - {label: "คำอธิบายใต้ชื่อเว็บ", name: "siteSubtitle", widget: "string"}
+              - {label: "ตัวย่อโลโก้", name: "logoText", widget: "string"}
+              - {label: "เบอร์โทร", name: "phone", widget: "string"}
+              - {label: "ชื่อ Facebook", name: "facebookName", widget: "string"}
+              - {label: "ลิงก์ Facebook", name: "facebookUrl", widget: "string", required: false}
+              - {label: "ที่อยู่", name: "address", widget: "text"}
+              - {label: "คำค้น Google Maps", name: "mapQuery", widget: "string"}
+              - {label: "ข้อความท้ายเว็บ", name: "footerText", widget: "text"}
+              - {label: "ข้อความปุ่มแอดมิน", name: "adminButtonText", widget: "string", default: "เข้าสู่ระบบแอดมิน"}
+              - {label: "ภาพพื้นหลังหน้าแรก", name: "heroImage", widget: "image", required: false}
+              - {label: "สีน้ำตาลหลัก", name: "primaryColor", widget: "color", default: "#7A5636"}
+              - {label: "สีทอง", name: "goldColor", widget: "color", default: "#C9A227"}
+              - {label: "สีเขียว", name: "greenColor", widget: "color", default: "#5F7A61"}
+              - {label: "สีครีม", name: "creamColor", widget: "color", default: "#F3E8D2"}
+              - {label: "สีพื้นหลัง", name: "backgroundColor", widget: "color", default: "#FAF7EF"}
+          - label: "เนื้อหาหน้าแรก"
+            name: "homepage"
+            widget: "object"
+            fields:
+              - {label: "ข้อความเล็กเหนือหัวเรื่อง", name: "heroEyebrow", widget: "string"}
+              - {label: "หัวเรื่องใหญ่หน้าแรก", name: "heroTitle", widget: "string"}
+              - {label: "ข้อความอธิบายหน้าแรก", name: "heroText", widget: "text"}
+              - {label: "ข้อความปุ่มหลัก", name: "primaryButtonText", widget: "string"}
+              - {label: "ลิงก์ปุ่มหลัก", name: "primaryButtonLink", widget: "string"}
+              - {label: "ข้อความปุ่มรอง", name: "secondaryButtonText", widget: "string"}
+              - {label: "ลิงก์ปุ่มรอง", name: "secondaryButtonLink", widget: "string"}
+              - {label: "หัวข้อส่วนข่าว", name: "newsSectionTitle", widget: "string"}
+              - {label: "หัวข้อส่วนกิจกรรม", name: "eventsSectionTitle", widget: "string"}
+              - {label: "หัวข้อส่วนธรรมะ", name: "dharmaSectionTitle", widget: "string"}
+              - {label: "หัวข้อกล่องร่วมบุญ", name: "donationBoxTitle", widget: "string"}
+              - {label: "ข้อความกล่องร่วมบุญ", name: "donationBoxText", widget: "text"}
+              - label: "ปุ่มลัดหน้าแรก"
+                name: "quickLinks"
+                widget: "list"
+                fields:
+                  - {label: "ไอคอน", name: "icon", widget: "string"}
+                  - {label: "หัวข้อ", name: "title", widget: "string"}
+                  - {label: "คำอธิบาย", name: "subtitle", widget: "string"}
+                  - {label: "ลิงก์", name: "link", widget: "string"}
+          - label: "หัวหน้าหน้าย่อย"
+            name: "pages"
+            widget: "list"
+            summary: "{{fields.key}} — {{fields.title}}"
+            fields:
+              - {label: "รหัสหน้า ห้ามเปลี่ยนถ้าไม่จำเป็น", name: "key", widget: "select", options: ["news", "events", "dharma", "donation", "booking", "contact"]}
+              - {label: "ข้อความเล็กเหนือหัวเรื่อง", name: "eyebrow", widget: "string"}
+              - {label: "หัวเรื่องหน้า", name: "title", widget: "string"}
+              - {label: "คำอธิบายหน้า", name: "description", widget: "text"}
+  - name: "news"
+    label: "ข่าวสาร"
+    files:
+      - file: "data/news.json"
+        label: "รายการข่าว"
+        name: "news_items"
+        fields:
+          - label: "ข่าว"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - {label: "หัวข้อ", name: "title", widget: "string"}
+              - {label: "วันที่", name: "date", widget: "string"}
+              - {label: "หมวดหมู่", name: "category", widget: "string"}
+              - {label: "เนื้อหาย่อ", name: "excerpt", widget: "text"}
+              - {label: "รูปภาพ", name: "image", widget: "image", required: false}
+              - {label: "ไอคอน ถ้าไม่มีรูป", name: "icon", widget: "string", default: "🛕", required: false}
+              - {label: "ลิงก์อ่านต่อ", name: "link", widget: "string", required: false}
+  - name: "events"
+    label: "กิจกรรม"
+    files:
+      - file: "data/events.json"
+        label: "รายการกิจกรรม"
+        name: "events_items"
+        fields:
+          - label: "กิจกรรม"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - {label: "ชื่อกิจกรรม", name: "title", widget: "string"}
+              - {label: "วันที่", name: "date", widget: "string"}
+              - {label: "เวลา", name: "time", widget: "string"}
+              - {label: "สถานที่", name: "location", widget: "string"}
+              - {label: "ประเภท", name: "type", widget: "string"}
+              - {label: "รายละเอียด", name: "excerpt", widget: "text", required: false}
+              - {label: "รูปภาพ", name: "image", widget: "image", required: false}
+  - name: "donations"
+    label: "โครงการบอกบุญ"
+    files:
+      - file: "data/donations.json"
+        label: "รายการโครงการ"
+        name: "donation_items"
+        fields:
+          - label: "โครงการ"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - {label: "ชื่อโครงการ", name: "title", widget: "string"}
+              - {label: "เป้าหมาย", name: "goal", widget: "number"}
+              - {label: "ยอดปัจจุบัน", name: "current", widget: "number"}
+              - {label: "สถานะ", name: "status", widget: "string", default: "โครงการบอกบุญ", required: false}
+              - {label: "ธนาคาร", name: "bank", widget: "string"}
+              - {label: "เลขบัญชี", name: "account", widget: "string"}
+              - {label: "QR Code", name: "qr", widget: "image", required: false}
+              - {label: "รายละเอียด", name: "excerpt", widget: "text"}
+  - name: "dharma"
+    label: "คลังธรรมะ"
+    files:
+      - file: "data/dharma.json"
+        label: "รายการธรรมะ"
+        name: "dharma_items"
+        fields:
+          - label: "ธรรมะ"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - {label: "หัวข้อ", name: "title", widget: "string"}
+              - {label: "หมวดหมู่", name: "category", widget: "string"}
+              - {label: "เนื้อหาย่อ", name: "excerpt", widget: "text"}
+              - {label: "รูปภาพ", name: "image", widget: "image", required: false}
+              - {label: "ไอคอน ถ้าไม่มีรูป", name: "icon", widget: "string", default: "📖", required: false}
+              - {label: "ลิงก์วิดีโอ/เสียง/อ่านต่อ", name: "link", widget: "string", required: false}

@@ -1,0 +1,48 @@
+{
+  "settings": {
+    "siteName": "วัดหนองไผ่ล้อม",
+    "siteSubtitle": "ปากช่อง นครราชสีมา",
+    "logoText": "นผล.",
+    "phone": "083-386-9519",
+    "facebookName": "วัดหนองไผ่ล้อม ปากช่อง",
+    "facebookUrl": "https://www.facebook.com/",
+    "address": "ตำบลหนองสาหร่าย อำเภอปากช่อง จังหวัดนครราชสีมา",
+    "mapQuery": "วัดหนองไผ่ล้อม ปากช่อง",
+    "footerText": "เผยแผ่ธรรมะ ประชาสัมพันธ์กิจกรรม และเชิญร่วมบุญอย่างโปร่งใส",
+    "adminButtonText": "เข้าสู่ระบบแอดมิน",
+    "heroImage": "assets/images/hero-temple.svg",
+    "primaryColor": "#7A5636",
+    "goldColor": "#C9A227",
+    "greenColor": "#5F7A61",
+    "creamColor": "#F3E8D2",
+    "backgroundColor": "#FAF7EF"
+  },
+  "homepage": {
+    "heroEyebrow": "Minimalist Thai-Modern Temple Website",
+    "heroTitle": "พื้นที่แห่งศรัทธา ความสงบ และการสร้างบุญร่วมกัน",
+    "heroText": "ติดตามข่าวสาร งานบุญ วันพระ คลังธรรมะ และร่วมสนับสนุนโครงการต่าง ๆ ของวัดได้ในที่เดียว",
+    "primaryButtonText": "ร่วมบุญออนไลน์",
+    "primaryButtonLink": "donation.html",
+    "secondaryButtonText": "ดูปฏิทินกิจกรรม",
+    "secondaryButtonLink": "events.html",
+    "newsSectionTitle": "ประกาศและเรื่องราวจากวัด",
+    "eventsSectionTitle": "กิจกรรมที่กำลังจะมาถึง",
+    "dharmaSectionTitle": "คลังธรรมะสำหรับทุกวัย",
+    "donationBoxTitle": "ร่วมบุญตามกำลังศรัทธา",
+    "donationBoxText": "เลือกโครงการบอกบุญ พร้อมดู QR Code เฉพาะโครงการ เช่น สร้างโบสถ์ หอระฆัง หรือค่าน้ำค่าไฟวัด",
+    "quickLinks": [
+      {"icon":"🙏", "title":"ร่วมบุญ", "subtitle":"QR Code แยกโครงการ", "link":"donation.html"},
+      {"icon":"📅", "title":"กิจกรรมวัด", "subtitle":"งานบุญและวันพระ", "link":"events.html"},
+      {"icon":"📖", "title":"คลังธรรมะ", "subtitle":"บทความ บทสวด วิดีโอ", "link":"dharma.html"},
+      {"icon":"📝", "title":"จองบริการ", "subtitle":"สังฆทาน เจิมรถ ศาลา", "link":"booking.html"}
+    ]
+  },
+  "pages": [
+    {"key":"news", "eyebrow":"News", "title":"ข่าวสารและประชาสัมพันธ์", "description":"ประกาศ ข่าววัด อนุโมทนาบุญ และความคืบหน้าโครงการต่าง ๆ"},
+    {"key":"events", "eyebrow":"Temple Events", "title":"ปฏิทินกิจกรรมวัด", "description":"ติดตามวันพระ งานบุญ งานประชุม และกิจกรรมภาวนาของวัด พร้อมปุ่มเพิ่มลงปฏิทินส่วนตัว"},
+    {"key":"dharma", "eyebrow":"Dharma Library", "title":"คลังธรรมะ", "description":"รวมบทความธรรมะ บทสวดมนต์ วิดีโอ และข้อคิดอ่านง่ายสำหรับคนยุคใหม่"},
+    {"key":"donation", "eyebrow":"e-Donation", "title":"ร่วมบุญออนไลน์", "description":"เลือกโครงการที่ต้องการร่วมบุญ มี QR Code แยกแต่ละโครงการ และสามารถแจ้งสลิปผ่านฟอร์มด้านล่าง"},
+    {"key":"booking", "eyebrow":"Temple Booking", "title":"จองคิวบริการของวัด", "description":"ส่งคำขอจองคิวทำสังฆทาน เจิมรถ จองศาลา หรือแจ้งกิจนิมนต์ โดยเจ้าหน้าที่จะติดต่อกลับเพื่อยืนยัน"},
+    {"key":"contact", "eyebrow":"Contact", "title":"ติดต่อและเดินทาง", "description":"แผนที่ ช่องทางติดต่อ และรายละเอียดสำหรับผู้ต้องการเดินทางมาวัด"}
+  ]
+}
